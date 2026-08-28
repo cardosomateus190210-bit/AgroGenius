@@ -3,18 +3,19 @@ import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/
 
 const signup = document.getElementById("nav-signup");
 const logout = document.getElementById("nav-logout");
-const profile = document.getElementById("nav-login");
 const heroCta = document.getElementById("hero-cta");
 
 onAuthStateChanged(auth, user => {
   const loggedIn = Boolean(user);
   signup.hidden = loggedIn;
   logout.hidden = !loggedIn;
-  profile.textContent = loggedIn ? (user.displayName || "Meu perfil") : "Entrar";
-  profile.href = loggedIn ? "/Front_end/perfil/perfil.html" : "/Front_end/loginPage/login.html";
-  if (loggedIn && heroCta) {
-    heroCta.href = "/Front_end/Loja_page/loja.html";
-    heroCta.querySelector("span").textContent = "Acessar mercado";
+  if (heroCta) {
+    heroCta.href = loggedIn
+      ? "/Front_end/Loja_page/loja.html"
+      : "/Front_end/CadastroPage/cadastro.html";
+    heroCta.querySelector("span").textContent = loggedIn
+      ? "Acessar loja"
+      : "Criar conta";
   }
 });
 
