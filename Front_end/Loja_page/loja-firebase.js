@@ -3,6 +3,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/f
 
 const API = `${window.AGROGENIUS_API_BASE}/api/market`;
 let usuario = null;
+window.anunciosDaRegiao = { cariri: { compradores: [], vendedores: [] }, tiangua: { compradores: [], vendedores: [] } };
 
 async function request(path, options = {}) {
   if (!usuario) throw new Error("Faça login para usar o mercado.");
@@ -42,6 +43,10 @@ window.excluirAnuncioFirebase = async id => { await request(`/listings/${id}`, {
 
 onAuthStateChanged(auth, async currentUser => {
   usuario = currentUser;
-  if (!usuario) { document.getElementById("meus-anuncios").innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400)">Entre na sua conta para publicar e gerenciar anúncios.</td></tr>'; return; }
+  if (!usuario) {
+    document.getElementById("meus-anuncios").innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400)">Entre na sua conta para publicar e gerenciar anúncios.</td></tr>';
+    window.dispatchEvent(new Event("anuncios-regiao-atualizados"));
+    return;
+  }
   try { await Promise.all([loadMine(), loadNearby()]); } catch (error) { console.error(error); document.getElementById("meus-anuncios").innerHTML = `<tr><td colspan="5" style="text-align:center;color:#ff9292">${esc(error.message)}</td></tr>`; }
 });
