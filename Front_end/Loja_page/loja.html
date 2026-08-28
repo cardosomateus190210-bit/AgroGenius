@@ -224,6 +224,7 @@
   .app-nav-link:hover, .app-nav-link.active { color: var(--green-accent); }
   .app-nav-link.active { position: relative; }
   .app-nav-link.active::after { content: ''; position: absolute; height: 2px; left: 0; right: 0; bottom: -29px; background: var(--green-primary); border-radius: 2px; }
+  .app-home-button { padding: 8px 12px; white-space: nowrap; text-decoration: none; }
   .app-profile { display: inline-flex; align-items: center; gap: 8px; color: var(--green-light); font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid rgba(46,204,64,.25); border-radius: 999px; padding: 8px 12px; transition: var(--transition); }
   .app-profile:hover { background: rgba(46,204,64,.1); border-color: var(--green-primary); }
   .app-main { width: min(1250px, calc(100% - 48px)); margin: 0 auto; padding: 46px 0 72px; }
@@ -251,6 +252,7 @@
     .app-nav-link { display: none; }
     .app-nav-link.active { display: inline; }
     .app-nav-link.active::after { bottom: -24px; }
+    .app-home-button { padding: 7px 9px; font-size: 11px; }
     .app-profile { padding: 7px 10px; }
     .page-intro { align-items: stretch; flex-direction: column; gap: 18px; }
     .seletor-regiao { width: 100%; justify-content: space-between; }
@@ -272,6 +274,7 @@
       <a class="app-nav-link active" href="./loja.html" aria-current="page">Mercado</a>
       <a class="app-nav-link" href="../Historico_page/historico.html">Histórico</a>
     </div>
+    <a class="btn-outline app-home-button" href="../landing_page/index.html">← Voltar ao início</a>
     <a class="app-profile" href="../perfil/perfil.html">◉ Perfil</a>
   </nav>
 </header>
