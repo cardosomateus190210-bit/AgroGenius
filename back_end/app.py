@@ -676,7 +676,11 @@ def enviar_whatsapp(numero, texto):
     print("Resposta Meta:", resposta.text)
 
 # Garante que o banco do mercado exista tanto no Flask local quanto no Gunicorn.
-init_market_db()
+try:
+    init_market_db()
+except Exception as e:
+    print(f"Aviso: Não foi possível inicializar o banco de dados: {e}")
+    print("A aplicação continuará funcionando sem banco de dados persistente.")
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
