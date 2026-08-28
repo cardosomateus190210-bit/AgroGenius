@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
-CAMINHO_CHAVE = os.path.join(BASE_DIR, "chave.json")
+CAMINHO_CHAVE = os.getenv("FIREBASE_CREDENTIALS_PATH", os.path.join(BASE_DIR, "chave.json"))
 cred = credentials.Certificate(CAMINHO_CHAVE)
 
 if not firebase_admin._apps:
@@ -374,7 +374,7 @@ def gerar_resposta(nome, email, cultivo, cidade, estado, pergunta_usuario=""):
     try:
         chat = client.chat.completions.create(
             messages=[{"role": "user", "content": prompt}],
-            model="llama-3.3-70b-versatile"
+            model="openai/gpt-oss-120b"
         )
         resposta_ia = chat.choices[0].message.content
 

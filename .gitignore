@@ -5,3 +5,4 @@ back_end/.venv/
 __pycache__/
 *.pyc
 chatbot
+.vscode/

@@ -1,7 +1,11 @@
 Flask
+gunicorn
 flask-cors
 requests
 python-dotenv
 twilio
 groq
 firebase-admin
+beautifulsoup4
+pypdf
+mysql-connector-python

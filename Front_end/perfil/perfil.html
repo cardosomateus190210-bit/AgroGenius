@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script src="../api-config.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Perfil • AgroGenius</title>
@@ -105,6 +106,7 @@
             <button class="btn btn-primary" id="saveProfile">
               Salvar
             </button>
+            <button class="btn btn-outline" id="deleteProfile" type="button" style="border-color:#d95c5c;color:#ff9b9b;">Excluir minha conta</button>
           </div>
 
           <div class="form-grid">
@@ -127,6 +129,15 @@
         <div class="input-group">
           <label for="profileCidade">Cidade</label>
           <input id="profileCidade" type="text" placeholder="Ex: Tianguá - CE">
+        </div>
+        <div class="input-group">
+          <label for="profileBio">Apresentação para o mercado</label>
+          <input id="profileBio" type="text" maxlength="500" placeholder="Ex: Produtor de hortaliças e frutas da Ibiapaba">
+        </div>
+        <div class="input-group">
+          <label for="contatoPublico">Contato no mercado</label>
+          <label style="display:flex; gap:8px; align-items:center; margin-top:10px;"><input id="contatoPublico" type="checkbox"> Permitir que interessados vejam meu telefone</label>
+          <button type="button" class="btn btn-outline" id="openMarketMap" style="margin-top:12px;">Ver minha região no mapa</button>
         </div>
         </section>
 
@@ -236,30 +247,7 @@
   </div>
 
   <!-- LISTA -->
-  <div class="farms-grid" id="farmsGrid">
-
-    <div class="farm-card">
-
-      <div class="farm-top">
-        <div class="farm-status"></div>
-        <span>Monitoramento ativo</span>
-      </div>
-
-      <h3>Fazenda Boa Vista</h3>
-
-      <div class="farm-info">
-        <p>📍 Tianguá - CE</p>
-        <p>🌱 Milho</p>
-        <p>📏 120 hectares</p>
-      </div>
-
-      <button class="farm-btn">
-        Gerenciar
-      </button>
-
-    </div>
-
-  </div>
+  <div class="farms-grid" id="farmsGrid"></div>
 
 </section>
             </div>

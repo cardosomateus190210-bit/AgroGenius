@@ -20,9 +20,99 @@ const camadaSecaHistorica = L.tileLayer.wms("https://www.snirh.gov.br/arcgis/ser
     attribution: "ANA/SNIRH"
 });
 
-// Começa com satélite + dados de seca
+const camadaRisco = L.layerGroup().addTo(mapa);
+
+const estilosRisco = {
+    estavel: { cor: "#2ecc40", preenchimento: 0.2, nome: "Estável" },
+    alerta: { cor: "#ffc400", preenchimento: 0.25, nome: "Alerta" },
+    critico: { cor: "#ff4040", preenchimento: 0.25, nome: "Crítico" }
+};
+
+function popupRegiao(nome, status, descricao) {
+    const estilo = estilosRisco[status];
+    return `<strong>${nome}</strong><br><span style="color:${estilo.cor}"><strong>${estilo.nome}</strong></span><br><small>${descricao}</small>`;
+}
+
+// Áreas de referência para leitura rápida do risco regional no mapa.
+const regioesRisco = [
+    {
+        nome: "Amazônia",
+        status: "estavel",
+        descricao: "Condição regional estável para acompanhamento.",
+        pontos: [[-2, -70], [4, -67], [5, -57], [1, -51], [-7, -55], [-8, -65]]
+    },
+    {
+        nome: "Nordeste",
+        status: "critico",
+        descricao: "Maior atenção para estiagem e disponibilidade hídrica.",
+        pontos: [[-7, -48], [0, -48], [4, -35], [-2, -34], [-11, -37], [-18, -40], [-15, -48]]
+    },
+    {
+        nome: "Centro-Oeste",
+        status: "alerta",
+        descricao: "Monitorar chuva, umidade do solo e risco de seca.",
+        pontos: [[-7, -58], [-1, -56], [-2, -48], [-15, -47], [-24, -53], [-20, -60]]
+    },
+    {
+        nome: "Sudeste",
+        status: "estavel",
+        descricao: "Condição geral estável, com monitoramento local.",
+        pontos: [[-15, -48], [-2, -44], [-7, -35], [-23, -39], [-25, -45], [-24, -53]]
+    },
+    {
+        nome: "Sul",
+        status: "alerta",
+        descricao: "Atenção para variações de chuva e temperatura.",
+        pontos: [[-23, -53], [-25, -45], [-33, -49], [-34, -57], [-29, -58]]
+    }
+];
+
+regioesRisco.forEach((regiao) => {
+    const estilo = estilosRisco[regiao.status];
+    L.polygon(regiao.pontos, {
+        color: estilo.cor,
+        fillColor: estilo.cor,
+        fillOpacity: estilo.preenchimento,
+        weight: 2
+    })
+        .bindTooltip(`<strong>${regiao.nome}</strong><br>Status: ${estilo.nome}<br><small>${regiao.descricao}</small>`, {
+            sticky: true,
+            direction: "top",
+            className: `tooltip-${regiao.status}`
+        })
+        .bindPopup(popupRegiao(regiao.nome, regiao.status, regiao.descricao))
+        .addTo(camadaRisco);
+});
+
+const pontosReferencia = [
+    { nome: "Manaus", coordenadas: [-3.1, -60.0] },
+    { nome: "Fortaleza", coordenadas: [-3.73, -38.52] },
+    { nome: "Juazeiro do Norte", coordenadas: [-7.21, -39.32] },
+    { nome: "Brasília", coordenadas: [-15.79, -47.88] },
+    { nome: "São Paulo", coordenadas: [-23.55, -46.63] },
+    { nome: "Porto Alegre", coordenadas: [-30.03, -51.23] }
+];
+
+pontosReferencia.forEach((ponto) => {
+    const icone = L.divIcon({
+        className: "ponto-referencia",
+        html: `<span></span><strong>${ponto.nome}</strong>`,
+        iconSize: [130, 24],
+        iconAnchor: [7, 12]
+    });
+
+    L.marker(ponto.coordenadas, { icon: icone })
+        .bindTooltip(`<strong>${ponto.nome}</strong><br><small>Ponto de referência</small>`, {
+            direction: "top",
+            offset: [0, -10],
+            className: "tooltip-referencia"
+        })
+        .bindPopup(`<strong>${ponto.nome}</strong><br><small>Ponto de referência no mapa.</small>`)
+        .addTo(camadaRisco);
+});
+
+// Começa com o mapa limpo; a camada histórica só aparece quando solicitada.
 camadaSatelite.addTo(mapa);
-camadaSecaHistorica.addTo(mapa);
 
 // Pega os botões
 const btnSatelite = document.querySelector("#btn-satelite");
@@ -168,4 +258,3 @@ mapa.on("click", async (evento) => {
 
 // Estado inicial dos botões
 btnSatelite.classList.add("ativo");
-btnHistorico.classList.add("ativo");

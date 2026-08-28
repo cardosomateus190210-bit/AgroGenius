@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarDoisCliques("acc-historico", "../Historico_page/historico.html");
   configurarDoisCliques("acc-duvidas", "../QuadroDuvidasPage/duvidas.html");
   configurarDoisCliques("acc-whatsapp", "../WhatsAppPage/whatsapp.html");
+  configurarDoisCliques("acc-loja", "../Loja_page/loja.html"); // ajuste o caminho pra onde você salvar o loja.html
 });
 
 function configurarDoisCliques(id, pagina) {

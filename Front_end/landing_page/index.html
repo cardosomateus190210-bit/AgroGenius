@@ -20,9 +20,22 @@
         <img src="/Front_end/IMGs/logoPNG.png" alt="logo" class="logo-icon">
       </a>
       <div class="nav-actions">
-        <a href="/Front_end/perfil/perfil.html"class="nav-link" id="nav-login">Perfil</a>
-        
+        <details class="nav-menu">
+          <summary>Acessar páginas</summary>
+          <div class="nav-menu-panel">
+            <a href="../loginPage/login.html">Login</a>
+            <a href="../CadastroPage/cadastro.html">Cadastro</a>
+            <a href="../../Chat_IA/chat_ia.html">Chat com IA</a>
+            <a href="../Historico_page/historico.html">Histórico</a>
+            <a href="../informaçoes_page/umidade.html">Clima e umidade</a>
+            <a href="../QuadroDuvidasPage/duvidas.html">Quadro de dúvidas</a>
+            <a href="../WhatsAppPage/whatsapp.html">WhatsApp</a>
+            <a href="../Loja_page/loja.html">Loja</a>
+            <a href="../perfil/perfil.html">Perfil</a>
+          </div>
+        </details>
         <a href="/Front_end/CadastroPage/cadastro.html" class="btn btn-accent" id="nav-signup">Cadastra-se</a>
+        <button class="btn btn-accent" id="nav-logout" type="button" hidden>Sair</button>
       </div>
     </nav>
   </header>
@@ -167,6 +180,19 @@
           </div>
         </details>
 
+        <details class="accordion" id="acc-loja">
+  <summary class="accordion-header">
+    <div class="accordion-icon icon-orange">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+    </div>
+    <span>Loja — venda sua produção</span>
+    <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <div class="accordion-body">
+    <p>Publique anúncios da sua colheita, veja preços de mercado atualizados e encontre compradores próximos direto na plataforma.</p>
+  </div>
+  </details>
+
         <details class="accordion" id="acc-whatsapp">
           <summary class="accordion-header">
             <div class="accordion-icon icon-whatsapp">
@@ -263,8 +289,7 @@
   <script src="../duvidas.js"></script>
   <script src="../whatsapp.js"></script>
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <script src="/Front_end/landing_page/mapa.js"></script>
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <script src="./mapa.js"></script>
+  <script type="module" src="./landing-auth.js"></script>
 </body>
 </html>

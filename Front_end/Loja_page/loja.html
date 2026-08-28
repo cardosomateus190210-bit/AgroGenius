@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script src="../api-config.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karkará – Mercado (Loja)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Same design tokens as landing.css, so the store matches the main site */
+  :root {
+    --bg-dark: #061a03;
+    --bg-section: #081f04;
+    --bg-card: #0d2a08;
+    --green-primary: #2ECC40;
+    --green-accent: #6ad34f;
+    --green-light: #a8e89a;
+    --green-muted: #3d8a2e;
+    --green-deep: #1a5c10;
+    --yellow: #ffc400;
+    --red: #ff4040;
+    --white: #ffffff;
+    --gray-100: #f0f0f0;
+    --gray-200: #d6d6d6;
+    --gray-400: #999;
+    --gray-600: #666;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --shadow-soft: 0 4px 30px rgba(0,0,0,.35);
+    --shadow-glow: 0 0 40px rgba(46,204,64,.15);
+    --transition: .3s cubic-bezier(.4,0,.2,1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-section) 100%);
+    color: var(--white);
+    min-height: 100vh;
+    padding: 32px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .section-header { margin-bottom: 24px; }
+  .section-header h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; color: var(--white); }
+  .section-header p { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+  .seletor-regiao { display: flex; align-items: center; gap: 10px; margin-top: 15px; width: fit-content; padding: 8px 10px 8px 12px; border: 1px solid rgba(46,204,64,.24); border-radius: 10px; background: rgba(46,204,64,.07); }
+  .seletor-regiao label { color: var(--green-light); font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+  .seletor-regiao select { appearance: none; border: 0; border-radius: 6px; outline: 0; background: var(--bg-card); color: var(--white); padding: 6px 28px 6px 8px; font: 600 12px var(--font); cursor: pointer; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: rgba(255,255,255,.03);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+  }
+  .card:hover {
+    border-color: rgba(46,204,64,.25);
+    background: rgba(46,204,64,.04);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-accent);
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    background: var(--green-primary);
+    color: #0a1f06;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 18px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(46,204,64,.25);
+  }
+  .btn:hover { background: #27b637; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,204,64,.4); }
+  .btn-outline {
+    background: transparent;
+    color: var(--green-accent);
+    border: 1.5px solid rgba(46,204,64,.5);
+    border-radius: var(--radius-sm);
+    padding: 8px 18px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-outline:hover { background: rgba(46,204,64,.12); border-color: var(--green-primary); }
+
+  /* MARKETPLACE / LOJA */
+  .table-kk { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .table-kk th {
+    text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--gray-400);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .table-kk td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; color: var(--gray-200); }
+  .status-ativo {
+    background: rgba(46,204,64,.15); color: var(--green-accent);
+    border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+  }
+  .status-inativo {
+    background: rgba(255,255,255,.08); color: var(--gray-400);
+    border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+  }
+  .anuncio-acoes { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .acao-anuncio { border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 4px 8px; font-family: var(--font); font-size: 10px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.04); color: var(--gray-200); transition: var(--transition); }
+  .acao-anuncio:hover { border-color: var(--green-primary); color: var(--green-light); background: rgba(46,204,64,.10); }
+  .acao-excluir:hover { border-color: rgba(255,64,64,.8); color: #ff9292; background: rgba(255,64,64,.09); }
+  .comprador-card {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,.03);
+    border-radius: var(--radius-sm); margin-bottom: 6px;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: var(--transition);
+  }
+  .comprador-card:hover { border-color: rgba(46,204,64,.25); background: rgba(46,204,64,.05); }
+  .comprador-nome { font-size: 14px; font-weight: 600; color: var(--white); }
+  .comprador-local { font-size: 12px; color: var(--gray-400); }
+  .comprador-dist { font-size: 12px; color: var(--green-accent); font-weight: 700; }
+  .comprador-acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .btn-loja { color: var(--green-light); border: 0; background: transparent; font: 700 11px var(--font); cursor: pointer; padding: 0; }
+  .btn-loja:hover { color: var(--white); text-decoration: underline; }
+  .proximidade-filtros { display: flex; gap: 6px; margin: -4px 0 12px; }
+  .filtro-proximidade { border: 1px solid rgba(255,255,255,.12); border-radius: 999px; color: var(--gray-400); background: transparent; font: 700 10px var(--font); padding: 5px 9px; cursor: pointer; }
+  .filtro-proximidade.ativo { color: #092006; border-color: var(--green-primary); background: var(--green-primary); }
+
+  .divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 16px 0; }
+
+  /* COTAÇÕES CEASA */
+  .ceasa-panel { margin-top: 0; padding: 20px 22px 18px; }
+  .ceasa-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .ceasa-heading .card-title { margin-bottom: 5px; }
+  .ceasa-description { color: var(--gray-400); font-size: 12px; }
+  .ceasa-actions { display: flex; align-items: center; gap: 10px; }
+  .ceasa-chip { color: var(--green-light); background: rgba(46,204,64,.10); border: 1px solid rgba(46,204,64,.25); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 6px 10px; white-space: nowrap; }
+  .ceasa-refresh { padding: 6px 10px; font-size: 11px; box-shadow: none; }
+  .precos-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .preco-ceasa-card { min-height: 142px; padding: 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); position: relative; overflow: hidden; transition: var(--transition); }
+  .preco-ceasa-card::after { content: ''; position: absolute; width: 80px; height: 80px; border-radius: 50%; right: -28px; top: -34px; background: rgba(46,204,64,.09); }
+  .preco-ceasa-card:hover { transform: translateY(-3px); border-color: rgba(46,204,64,.40); box-shadow: 0 10px 26px rgba(0,0,0,.20); }
+  .preco-topo, .preco-rodape { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 1; }
+  .preco-icone { font-size: 24px; line-height: 1; }
+  .tendencia { border-radius: 999px; padding: 3px 7px; font-size: 9px; font-weight: 800; letter-spacing: .5px; }
+  .tendencia-alta { background: rgba(255,196,0,.12); color: #ffd55c; }
+  .tendencia-baixa { background: rgba(255,64,64,.12); color: #ff8585; }
+  .tendencia-estavel { background: rgba(46,204,64,.12); color: var(--green-light); }
+  .preco-produto { color: var(--white); font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 14px; }
+  .preco-kg { font-size: 20px; font-weight: 800; color: var(--green-accent); letter-spacing: -.5px; margin-top: 6px; }
+  .preco-rotulo, .preco-unidade { color: var(--gray-400); font-size: 10px; }
+  .preco-rodape { margin-top: 12px; }
+  .preco-ver-mais { width: 100%; margin-top: 14px; padding: 8px; font-size: 12px; box-shadow: none; }
+  @media (max-width: 1100px) { .precos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { body { padding: 18px; } .ceasa-heading { flex-direction: column; } .precos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ceasa-actions { width: 100%; justify-content: space-between; } }
+
+  /* MODAL NOVO ANÚNCIO */
+  .modal-bg {
+    display: none; position: fixed; inset: 0;
+    background: rgba(2,10,1,0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--bg-card); border-radius: var(--radius-md); padding: 28px 30px;
+    width: 480px; max-width: 95vw; border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 18px; color: var(--white); }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; font-weight: 700; color: var(--gray-400); margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-input {
+    width: 100%; border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-sm);
+    padding: 9px 14px; font-family: var(--font); font-size: 13px;
+    background: rgba(255,255,255,.05); color: var(--white);
+    outline: none; transition: border 0.2s;
+  }
+  .form-input::placeholder { color: var(--gray-400); }
+  .form-input:focus { border-color: var(--green-primary); }
+  .modal-row { display: flex; gap: 10px; }
+  .modal-row .form-group { flex: 1; }
+
+  /* NOTIFICAÇÃO */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--green-deep); color: #fff;
+    border: 1px solid rgba(46,204,64,.3);
+    padding: 12px 20px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-soft);
+    z-index: 999; opacity: 0; transform: translateY(10px);
+    transition: all 0.3s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+  /* APP SHELL */
+  body { padding: 0; background: linear-gradient(180deg, #061a03 0%, #081f04 58%, #071b04 100%); }
+  .app-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(6,26,3,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .app-nav { width: min(1250px, calc(100% - 48px)); min-height: 78px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .app-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+  .app-logo img { width: 148px; height: auto; }
+  .app-nav-links { display: flex; align-items: center; gap: 24px; }
+  .app-nav-link { color: var(--gray-200); font-size: 13px; font-weight: 600; text-decoration: none; transition: var(--transition); }
+  .app-nav-link:hover, .app-nav-link.active { color: var(--green-accent); }
+  .app-nav-link.active { position: relative; }
+  .app-nav-link.active::after { content: ''; position: absolute; height: 2px; left: 0; right: 0; bottom: -29px; background: var(--green-primary); border-radius: 2px; }
+  .app-profile { display: inline-flex; align-items: center; gap: 8px; color: var(--green-light); font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid rgba(46,204,64,.25); border-radius: 999px; padding: 8px 12px; transition: var(--transition); }
+  .app-profile:hover { background: rgba(46,204,64,.1); border-color: var(--green-primary); }
+  .app-main { width: min(1250px, calc(100% - 48px)); margin: 0 auto; padding: 46px 0 72px; }
+  .page-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+  .page-kicker { display: block; color: var(--green-accent); font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 10px; }
+  .section-header { margin-bottom: 0; }
+  .section-header h2 { font-size: clamp(25px, 3vw, 34px); letter-spacing: -.7px; }
+  .section-header p { font-size: 14px; color: var(--gray-400); margin-top: 7px; }
+  .seletor-regiao { margin-top: 0; }
+  .content-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr); gap: 20px; margin-bottom: 20px; }
+  .grid-2 { grid-template-columns: 1fr; margin-bottom: 0; }
+  .card { background: rgba(13,42,8,.66); border-color: rgba(255,255,255,.09); box-shadow: 0 14px 40px rgba(0,0,0,.2); }
+  .card-title { color: var(--green-light); }
+  .table-wrap { overflow-x: auto; }
+  .table-kk { min-width: 540px; }
+  .ceasa-panel { margin-top: 0; }
+  @media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .app-main { padding-top: 34px; }
+  }
+  @media (max-width: 640px) {
+    .app-nav, .app-main { width: min(100% - 32px, 1250px); }
+    .app-nav { min-height: 68px; }
+    .app-nav-links { gap: 13px; }
+    .app-nav-link { display: none; }
+    .app-nav-link.active { display: inline; }
+    .app-nav-link.active::after { bottom: -24px; }
+    .app-profile { padding: 7px 10px; }
+    .page-intro { align-items: stretch; flex-direction: column; gap: 18px; }
+    .seletor-regiao { width: 100%; justify-content: space-between; }
+    .seletor-regiao select { max-width: 70%; }
+    .card { padding: 18px 16px; }
+    .ceasa-heading { margin-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <nav class="app-nav" aria-label="Navegação principal">
+    <a class="app-logo" href="../landing_page/index.html" aria-label="AgroGenius, página inicial">
+      <img src="../IMGs/logoPNG.png" alt="AgroGenius">
+    </a>
+    <div class="app-nav-links">
+      <a class="app-nav-link" href="../landing_page/index.html">Início</a>
+      <a class="app-nav-link active" href="./loja.html" aria-current="page">Mercado</a>
+      <a class="app-nav-link" href="../Historico_page/historico.html">Histórico</a>
+    </div>
+    <a class="app-profile" href="../perfil/perfil.html">◉ Perfil</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <div class="page-intro">
+    <div class="section-header">
+      <span class="page-kicker">AgroGenius · conexão local</span>
+      <h2>🛒 Mercado agrícola</h2>
+      <p>Publique sua produção, acompanhe preços e encontre parceiros próximos.</p>
+    </div>
+    <div class="seletor-regiao">
+      <label for="regiao-selecionada">📍 Sua região</label>
+      <select id="regiao-selecionada" onchange="alterarRegiao(this.value)">
+        <option value="cariri">Cariri — Juazeiro do Norte</option>
+        <option value="tiangua">Tianguá e proximidades</option>
+      </select>
+    </div>
+  </div>
+
+<div class="content-grid">
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">📦 Meus Anúncios</div>
+    <table class="table-kk">
+      <thead><tr><th>Produto</th><th>Qtd.</th><th>R$/kg</th><th>Status</th><th></th></tr></thead>
+      <tbody id="meus-anuncios">
+        <tr><td colspan="5" style="text-align:center; color:var(--gray-400);">Carregando seus anúncios...</td></tr>
+      </tbody>
+    </table>
+    <button class="btn" style="width:100%; margin-top:14px;" onclick="openModal()">+ Novo anúncio</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title" id="titulo-proximidades">👥 Pessoas próximas</div>
+    <div class="proximidade-filtros">
+      <button class="filtro-proximidade ativo" type="button" data-tipo="compradores">Compradores</button>
+      <button class="filtro-proximidade" type="button" data-tipo="vendedores">Vendedores</button>
+    </div>
+    <div id="compradores-list">
+    </div>
+  </div>
+</div>
+</div>
+
+<section class="card ceasa-panel" aria-labelledby="titulo-ceasa">
+  <div class="ceasa-heading">
+    <div>
+      <div class="card-title" id="titulo-ceasa">💰 Cotações de mercado</div>
+      <p class="ceasa-description" id="ceasa-atualizacao">Carregando dados públicos do CEASA...</p>
+    </div>
+    <div class="ceasa-actions">
+      <span class="ceasa-chip">CEASA Cariri</span>
+      <button class="btn ceasa-refresh" type="button" onclick="carregarPrecosCeasa()">↻ Atualizar</button>
+    </div>
+  </div>
+  <div class="precos-grid" id="precos-mercado">
+    <div style="grid-column: 1 / -1; color: var(--gray-400); font-size: 13px; text-align: center; padding: 12px;">Carregando preços do CEASA...</div>
+  </div>
+  <div style="display:flex; gap:10px; margin-top:14px;">
+    <button class="btn-outline preco-ver-mais" id="ver-mais-precos" type="button" hidden></button>
+    <button class="btn-outline preco-ver-mais" id="ver-menos-precos" type="button" hidden>Ver menos</button>
+  </div>
+</section>
+</main>
+
+<!-- MODAL NOVO ANÚNCIO -->
+<div class="modal-bg" id="modal-anuncio">
+  <div class="modal">
+    <div class="modal-title" id="modal-anuncio-titulo">📢 Publicar Novo Anúncio</div>
+    <div class="modal-row">
+      <div class="form-group">
+        <label class="form-label">Produto</label>
+        <input class="form-input" id="anuncio-produto" placeholder="Ex: Milho, Feijão..." type="text">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantidade (kg)</label>
+        <input class="form-input" id="anuncio-qtd" placeholder="Ex: 100" type="number">
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="form-group">
+        <label class="form-label">Preço por kg (R$)</label>
+        <input class="form-input" id="anuncio-preco" placeholder="Ex: 2.50" type="number" step="0.01">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cidade</label>
+        <input class="form-input" id="anuncio-cidade" placeholder="Ex: Juazeiro do Norte" type="text">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Objetivo</label>
+      <select class="form-input" id="anuncio-tipo">
+        <option value="venda">Quero vender</option>
+        <option value="compra">Quero comprar</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Observações</label>
+      <input class="form-input" id="anuncio-obs" placeholder="Colheita recente, orgânico, etc.">
+    </div>
+    <div style="display: flex; gap: 10px; margin-top: 6px;">
+      <button class="btn" style="flex:1;" id="botao-salvar-anuncio" onclick="publicarAnuncio()">Publicar →</button>
+      <button class="btn-outline" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+   
+<script>
+// MODAL
+let anuncioEmEdicao = null;
+
+function openModal() {
+  anuncioEmEdicao = null;
+  document.getElementById('modal-anuncio-titulo').textContent = '📢 Publicar Novo Anúncio';
+  document.getElementById('botao-salvar-anuncio').textContent = 'Publicar →';
+  document.getElementById('modal-anuncio').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-anuncio').classList.remove('open'); }
+
+async function publicarAnuncio() {
+  const prod = document.getElementById('anuncio-produto').value.trim();
+  const qtd = document.getElementById('anuncio-qtd').value;
+  const preco = document.getElementById('anuncio-preco').value;
+  const cidade = document.getElementById('anuncio-cidade').value.trim();
+  const tipo = document.getElementById('anuncio-tipo').value;
+  const observacoes = document.getElementById('anuncio-obs').value.trim();
+  if(!prod || !qtd || !preco || !cidade) { showToast('⚠️ Informe produto, quantidade, preço e cidade.'); return; }
+  if (!window.salvarAnuncioFirebase) { showToast('⏳ Conectando ao banco de dados...'); return; }
+  try {
+    await window.salvarAnuncioFirebase({
+      id: anuncioEmEdicao?.dataset.anuncioId,
+      produto: prod, quantidade: qtd, preco, cidade, tipo, observacoes,
+    });
+    showToast(anuncioEmEdicao ? '✅ Anúncio atualizado com sucesso!' : '✅ Anúncio publicado com sucesso!');
+  } catch (erro) {
+    console.error('Erro ao salvar anúncio:', erro);
+    showToast(`⚠️ ${erro.message || 'Não foi possível salvar o anúncio.'}`);
+    return;
+  }
+  closeModal();
+  ['anuncio-produto','anuncio-qtd','anuncio-preco','anuncio-cidade','anuncio-obs'].forEach(id => document.getElementById(id).value = '');
+  anuncioEmEdicao = null;
+}
+
+async function alternarStatusAnuncio(botao) {
+  const linha = botao.closest('tr');
+  const status = linha.cells[3].querySelector('span');
+  const estaAtivo = status.textContent.trim() === 'Ativo';
+  status.textContent = estaAtivo ? 'Pausado' : 'Ativo';
+  status.className = estaAtivo ? 'status-inativo' : 'status-ativo';
+  botao.textContent = estaAtivo ? 'Ativar' : 'Pausar';
+  try {
+    await window.atualizarStatusAnuncioFirebase?.(linha.dataset.anuncioId, estaAtivo ? 'pausado' : 'ativo');
+    showToast(estaAtivo ? 'Anúncio pausado.' : '✅ Anúncio ativado.');
+  } catch (erro) {
+    console.error('Erro ao atualizar anúncio:', erro);
+    showToast('⚠️ Não foi possível atualizar o anúncio.');
+  }
+}
+
+function editarAnuncio(botao) {
+  anuncioEmEdicao = botao.closest('tr');
+  const produto = anuncioEmEdicao.cells[0].textContent.replace(/^\S+\s*/, '').trim();
+  const quantidade = anuncioEmEdicao.cells[1].textContent.replace('kg', '').trim();
+  const preco = anuncioEmEdicao.cells[2].textContent.replace('R$', '').trim().replace('.', '').replace(',', '.');
+  document.getElementById('anuncio-produto').value = produto;
+  document.getElementById('anuncio-qtd').value = quantidade;
+  document.getElementById('anuncio-preco').value = preco;
+  document.getElementById('anuncio-cidade').value = anuncioEmEdicao.dataset.cidade || '';
+  document.getElementById('anuncio-tipo').value = anuncioEmEdicao.dataset.tipo || 'venda';
+  document.getElementById('anuncio-obs').value = anuncioEmEdicao.dataset.observacoes || '';
+  document.getElementById('modal-anuncio-titulo').textContent = '✏️ Editar Anúncio';
+  document.getElementById('botao-salvar-anuncio').textContent = 'Salvar alterações';
+  document.getElementById('modal-anuncio').classList.add('open');
+}
+
+async function excluirAnuncio(botao) {
+  const linha = botao.closest('tr');
+  const produto = linha.cells[0].textContent.trim();
+  if (!confirm(`Excluir o anúncio de ${produto}? Esta ação não pode ser desfeita.`)) return;
+  try {
+    await window.excluirAnuncioFirebase?.(linha.dataset.anuncioId);
+    showToast('Anúncio excluído.');
+  } catch (erro) {
+    console.error('Erro ao excluir anúncio:', erro);
+    showToast('⚠️ Não foi possível excluir o anúncio.');
+  }
+}
+
+function abrirLoja(local) {
+  const endereco = encodeURIComponent(local);
+  window.open(`https://www.google.com/maps/search/?api=1&query=${endereco}`, '_blank', 'noopener');
+}
+
+document.getElementById('modal-anuncio').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+const CEASA_API_URL = `${window.AGROGENIUS_API_BASE}/api/ceasa/precos`;
+const EMOJIS_PRODUTOS = { ABOBRINHA: '🥒', ABÓBORA: '🎃', ACELGA: '🥬', AIPIM: '🌿', MACAXEIRA: '🌿', ALFACE: '🥬', ALHO: '🧄', AMENDOIM: '🥜', MILHO: '🌽', TOMATE: '🍅', FEIJÃO: '🫘', CENOURA: '🥕', BATATA: '🥔', CEBOLA: '🧅', BANANA: '🍌', MAMÃO: '🍈', MELÃO: '🍈', UVA: '🍇' };
+let todosPrecosCeasa = [];
+let quantidadeExibida = 5;
+let regiaoAtual = 'cariri';
+let tipoProximidade = 'compradores';
+
+const REGIOES = {
+  cariri: { nome: 'Cariri' },
+  tiangua: { nome: 'Tianguá e proximidades' },
+};
+
+function escaparHtml(valor) {
+  return String(valor ?? '').replace(/[&<>'"]/g, caractere => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[caractere]);
+}
+
+function formatarPreco(valor) {
+  return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function obterEmojiProduto(produto) {
+  const nome = String(produto).toUpperCase();
+  return Object.entries(EMOJIS_PRODUTOS).find(([chave]) => nome.includes(chave))?.[1] || '🌱';
+}
+
+async function carregarPrecosCeasa() {
+  const container = document.getElementById('precos-mercado');
+  try {
+    const resposta = await fetch(`${CEASA_API_URL}?fonte=${encodeURIComponent(regiaoAtual)}`);
+    if (!resposta.ok) throw new Error(`API respondeu com status ${resposta.status}`);
+    const dados = await resposta.json();
+    const itens = Array.isArray(dados.itens) ? dados.itens.filter(item => Number.isFinite(Number(item.preco_kg))) : [];
+    if (!itens.length) throw new Error('A API não retornou preços por quilo.');
+    todosPrecosCeasa = itens;
+    quantidadeExibida = 5;
+    document.getElementById('ceasa-atualizacao').textContent = `Fonte: ${dados.fonte || 'CEASA Cariri'} · Atualizado em ${formatarData(itens[0].coletado_em)}`;
+    renderizarPrecosCeasa();
+  } catch (erro) {
+    console.error('Erro ao carregar preços do CEASA:', erro);
+    document.getElementById('ceasa-atualizacao').textContent = 'Não foi possível consultar o CEASA neste momento.';
+    container.innerHTML = '<div style="grid-column: 1 / -1; color: var(--gray-400); font-size: 13px; text-align: center; padding: 12px;">Não foi possível carregar os preços do CEASA agora.</div>';
+  }
+}
+
+function formatarData(valor) {
+  if (!valor) return 'agora';
+  const data = new Date(String(valor).replace(' ', 'T'));
+  return Number.isNaN(data.getTime()) ? valor : data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+}
+
+function classeTendencia(tendencia) {
+  const valor = String(tendencia || 'ESTÁVEL').toUpperCase();
+  return valor.includes('ALTA') ? 'tendencia-alta' : valor.includes('BAIXA') ? 'tendencia-baixa' : 'tendencia-estavel';
+}
+
+function renderizarPrecosCeasa() {
+  const container = document.getElementById('precos-mercado');
+  const itens = todosPrecosCeasa.slice(0, quantidadeExibida);
+  container.innerHTML = itens.map(item => `
+    <article class="preco-ceasa-card" title="${escaparHtml(item.produto)}">
+      <div class="preco-topo"><span class="preco-icone">${obterEmojiProduto(item.produto)}</span><span class="tendencia ${classeTendencia(item.tendencia)}">${escaparHtml(item.tendencia || 'ESTÁVEL')}</span></div>
+      <div class="preco-produto">${escaparHtml(item.produto)}</div>
+      <div class="preco-kg">${formatarPreco(item.preco_kg)}<span class="preco-rotulo">/kg</span></div>
+      <div class="preco-rodape"><span class="preco-unidade">${escaparHtml(item.unidade || 'Cotação CEASA')}</span><span class="preco-rotulo">média</span></div>
+    </article>`).join('');
+  const botao = document.getElementById('ver-mais-precos');
+  const botaoMenos = document.getElementById('ver-menos-precos');
+  const restantes = todosPrecosCeasa.length - quantidadeExibida;
+  botao.hidden = restantes <= 0;
+  botaoMenos.hidden = quantidadeExibida <= 5;
+  botao.textContent = `Ver mais ${Math.min(5, restantes)} produtos (${todosPrecosCeasa.length} no total)`;
+}
+
+function renderizarProximidades() {
+  const regiao = REGIOES[regiaoAtual];
+  const pessoas = window.anunciosDaRegiao?.[regiaoAtual]?.[tipoProximidade] || [];
+  const nomeTipo = tipoProximidade === 'compradores' ? 'Compradores' : 'Vendedores';
+  document.getElementById('titulo-proximidades').textContent = `👥 ${nomeTipo} próximos — ${regiao.nome}`;
+  document.getElementById('compradores-list').innerHTML = pessoas.length ? pessoas.map(pessoa => `
+    <div class="comprador-card">
+      <div><div class="comprador-nome">${escaparHtml(pessoa.nome)} · ${escaparHtml(pessoa.produto)}</div><div class="comprador-local">📍 ${escaparHtml(pessoa.local)}</div></div>
+      <div class="comprador-acoes"><div class="comprador-dist">${escaparHtml(pessoa.distancia)}</div><button class="btn" style="padding:4px 12px; font-size:11px;" onclick="showToast('Contato enviado para ${escaparHtml(pessoa.nome)}!')">Contatar</button><button class="btn-loja" onclick="abrirLoja('${escaparHtml(pessoa.local)}')">↗ Ver local</button></div>
+    </div>`).join('') : `<div style="padding:18px; text-align:center; color:var(--gray-400); font-size:12px;">Ainda não há ${nomeTipo.toLowerCase()} com anúncios ativos nesta região.</div>`;
+}
+
+function alterarRegiao(regiao) {
+  regiaoAtual = regiao;
+  renderizarProximidades();
+  carregarPrecosCeasa();
+}
+
+document.querySelectorAll('.filtro-proximidade').forEach(botao => {
+  botao.addEventListener('click', () => {
+    tipoProximidade = botao.dataset.tipo;
+    document.querySelectorAll('.filtro-proximidade').forEach(item => item.classList.toggle('ativo', item === botao));
+    renderizarProximidades();
+  });
+});
+
+window.addEventListener('anuncios-regiao-atualizados', renderizarProximidades);
+
+document.getElementById('ver-mais-precos').addEventListener('click', () => {
+  quantidadeExibida += 5;
+  renderizarPrecosCeasa();
+});
+
+document.getElementById('ver-menos-precos').addEventListener('click', () => {
+  quantidadeExibida = 5;
+  renderizarPrecosCeasa();
+  document.getElementById('precos-mercado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+renderizarProximidades();
+carregarPrecosCeasa();
+</script>
+<script type="module" src="./loja-firebase.js"></script>
+</body>
+</html>

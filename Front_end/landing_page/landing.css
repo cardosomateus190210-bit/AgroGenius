@@ -179,6 +179,56 @@ ul {
   color: var(--green-accent);
 }
 
+.nav-menu {
+  position: relative;
+}
+.nav-menu summary {
+  color: var(--white);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  opacity: .9;
+  transition: var(--transition);
+}
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+.nav-menu summary::after {
+  content: ' ▾';
+  color: var(--green-accent);
+}
+.nav-menu summary:hover,
+.nav-menu[open] summary {
+  color: var(--green-accent);
+  opacity: 1;
+}
+.nav-menu-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(145px, 1fr));
+  gap: 4px;
+  width: 330px;
+  padding: 10px;
+  border: 1px solid rgba(168,232,154,.2);
+  border-radius: var(--radius-sm);
+  background: rgba(8,31,4,.98);
+  box-shadow: var(--shadow-soft);
+}
+.nav-menu-panel a {
+  border-radius: 6px;
+  color: var(--gray-100);
+  font-size: 13px;
+  padding: 9px 10px;
+  transition: var(--transition);
+}
+.nav-menu-panel a:hover {
+  background: var(--green-deep);
+  color: var(--white);
+}
+
 /* --- HERO --- */
 .hero {
   position: relative;
@@ -387,6 +437,46 @@ ul {
 .leaflet-container {
   background: var(--bg-dark);
 }
+
+.ponto-referencia {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.85));
+  white-space: nowrap;
+}
+.ponto-referencia span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #5f7180;
+  box-shadow: 0 0 0 4px rgba(0,0,0,.2);
+}
+.ponto-referencia strong {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.leaflet-tooltip {
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 6px;
+  background: rgba(6,26,3,.95);
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+.leaflet-tooltip strong {
+  font-size: 13px;
+}
+.tooltip-estavel { border-color: var(--green-primary); }
+.tooltip-alerta { border-color: var(--yellow); }
+.tooltip-critico { border-color: var(--red); }
 
 /* Map pins */
 .pin {
@@ -838,6 +928,20 @@ ul {
   .nav-link {
     display: none;
   }
+
+  .nav-actions {
+    gap: 10px;
+  }
+  .nav-menu summary {
+    font-size: 13px;
+  }
+  .nav-menu-panel {
+    position: fixed;
+    top: 66px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
 }
 /*da planta*/
 .area-muda{
@@ -967,3 +1071,5 @@ ul {
 .painel-alerta.alto {
     border-left: 6px solid #ef4444;
 }
+/* O atributo hidden deve sempre prevalecer sobre o display dos botões. */
+[hidden] { display: none !important; }

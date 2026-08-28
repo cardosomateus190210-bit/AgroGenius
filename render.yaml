@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: AgroGenius
+    runtime: python
+    rootDir: back_end
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: MARKET_DATABASE
+        value: mysql
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        value: agro_genius
+      - key: FIREBASE_CREDENTIALS_PATH
+        value: /etc/secrets/chave.json
+      - key: OPENWEATHER_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: EVOLUTION_URL
+        sync: false
+      - key: EVOLUTION_API_KEY
+        sync: false
+      - key: EVOLUTION_INSTANCE
+        sync: false
