@@ -43,11 +43,15 @@ twilio_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 # Inicializa o Firebase Admin
 CAMINHO_FIREBASE = os.getenv("FIREBASE_CREDENTIALS_PATH", os.path.join(BASE_DIR, "chave.json"))
 
-if not firebase_admin._apps:
-    cred = credentials.Certificate(CAMINHO_FIREBASE)
-    firebase_admin.initialize_app(cred)
-
-db_firestore = firestore.client()
+db_firestore = None
+try:
+    if not firebase_admin._apps:
+        cred = credentials.Certificate(CAMINHO_FIREBASE)
+        firebase_admin.initialize_app(cred)
+    db_firestore = firestore.client()
+except Exception as e:
+    print(f"Aviso: Não foi possível inicializar Firebase: {e}")
+    print("A aplicação continuará funcionando sem Firebase.")
 
 # Cria o servidor Flask
 app = Flask(__name__)
